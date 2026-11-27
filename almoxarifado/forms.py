@@ -106,8 +106,17 @@ class PedidoForm(forms.ModelForm):
         }
 
     def __init__(self, *args, **kwargs):
+        # Recebe o usuário que foi passado na View para verificar se é gerente
+        self.user = kwargs.pop("user", None)
         super().__init__(*args, **kwargs)
-        self.fields["material"].queryset = Material.objects.order_by("nome")
+        
+        queryset = Material.objects.order_by("nome")
+        
+        # Se o usuário NÃO for staff/gerente, filtramos apenas os itens com saldo maior que 0
+        if self.user and not self.user.is_staff:
+            queryset = queryset.filter(saldo__gt=0)
+            
+        self.fields["material"].queryset = queryset
         self.fields["material"].empty_label = "Selecione um material"
         self.fields["material"].label_from_instance = _rotulo_material
 
