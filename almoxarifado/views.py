@@ -22,6 +22,11 @@ from .permissions import gerente_required, solicitante_required
 def catalogo(request):
     busca = request.GET.get("q", "").strip()
     materiais = Material.objects.select_related("categoria")
+    
+    # Se o usuário NÃO for gerente/staff, esconde os itens com saldo zero do catálogo
+    if not request.user.is_staff:
+        materiais = materiais.filter(saldo__gt=0)
+        
     if busca:
         materiais = materiais.filter(
             Q(nome__icontains=busca) | Q(codigo__icontains=busca)
@@ -202,7 +207,10 @@ def pedido_novo(request):
     inicial = {}
     if request.GET.get("material", "").isdigit():
         inicial["material"] = request.GET["material"]
-    form = PedidoForm(request.POST or None, initial=inicial)
+        
+    # Passando o user=request.user para o formulário filtrar os materiais esgotados
+    form = PedidoForm(request.POST or None, initial=inicial, user=request.user)
+    
     if request.method == "POST" and form.is_valid():
         pedido = form.save(commit=False)
         pedido.solicitante = request.user
