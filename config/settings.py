@@ -6,11 +6,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = "django-insecure-almoxarifado-ifpi-laboratorio"
 host = os.getenv("RENDER_EXTERNAL_HOSTNAME")
 DEBUG = not bool(host)
-ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
+ALLOWED_HOSTS = ['almoxarifado-5vox.onrender.com', 'localhost', '127.0.0.1']
 if host:
     ALLOWED_HOSTS = [host]
-    SECRET_KEY = os.environ["SECRET_KEY"]
-    CSRF_TRUSTED_ORIGINS = [f"https://{host}"]
+    SECRET_KEY = os.getenv("SECRET_KEY", SECRET_KEY)
+    CSRF_TRUSTED_ORIGINS = ['https://almoxarifado-5vox.onrender.com']
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
 INSTALLED_APPS = [
