@@ -7,12 +7,11 @@ catálogo, entradas, pedidos de materiais e atendimento pela gerência, com cont
 
 ## Integrantes
 
-| Nome | Matrícula |
-|------|-----------|
-| (preencher) | |
-| (preencher) | |
-| (preencher) | |
-| (preencher) | |
+| Nome | 
+|------|
+| (Eduarda Reis) |
+| (Mirella Paixão) |
+| (Maria Ingrid) | 
 
 ## Como instalar e executar
 
