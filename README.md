@@ -9,9 +9,9 @@ catálogo, entradas, pedidos de materiais e atendimento pela gerência, com cont
 
 | Nome | 
 |------|
-| (Eduarda Reis) |
-| (Mirella Paixão) |
-| (Maria Ingrid) | 
+| Eduarda Reis |
+| Mirella Paixão |
+| Maria Ingrid | 
 
 ## Como instalar e executar
 
