@@ -5,7 +5,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = "django-insecure-almoxarifado-ifpi-laboratorio"
 host = os.getenv("RENDER_EXTERNAL_HOSTNAME")
-DEBUG = False
+DEBUG = True
 ALLOWED_HOSTS = ['almoxarifado-5vox.onrender.com', 'localhost', '127.0.0.1']
 if host:
     ALLOWED_HOSTS = [host]
