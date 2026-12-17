@@ -17,7 +17,7 @@ from .models import Material, Movimentacao, Pedido, Perfil
 from .permissions import gerente_required, solicitante_required
 
 
-# ---------------------------------------------------------------- catálogo
+# catálogo aqui
 @login_required
 def catalogo(request):
     busca = request.GET.get("q", "").strip()
@@ -33,7 +33,7 @@ def catalogo(request):
     )
 
 
-# --------------------------------------------------------------- gerência
+# gerência aqui
 @gerente_required
 def material_novo(request):
     form = MaterialForm(request.POST or None)
@@ -189,7 +189,7 @@ def historico(request):
     )
 
 
-# ------------------------------------------------------------ solicitante
+# parte solicitante
 @solicitante_required
 def pedido_novo(request):
     perfil = getattr(request.user, "perfil", None)
